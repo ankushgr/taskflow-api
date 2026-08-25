@@ -7,10 +7,9 @@ class UserCreate(BaseModel):
 
 class UserResponse(BaseModel):
     id:int
-    username:str
-    password:str
-
-class Config():
+    name:str
+    email:EmailStr
+class Config:
     from_attributes = True
 
 class Token(BaseModel):

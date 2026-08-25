@@ -1,4 +1,4 @@
-from sqlalchemy import Column, Integer, String
+from sqlalchemy import Column, Integer, String, ForeignKey
 from database import Base
 
 class User(Base):
@@ -8,4 +8,13 @@ class User(Base):
     name = Column(String, nullable=False)
     email = Column(String, unique=True, index=True,nullable=False)
     password = Column(String,nullable=False)
+
+class Task(Base):
+    __tablename__ = "tasks"
+
+    id = Column(Integer,primary_key=True,index=True)
+    title = Column(String, nullable=False)
+    description = Column(String, index=True,nullable=False)
+    status = Column(String,nullable=False, default="Pending")
+    user_id = Column(Integer, ForeignKey("users.id"))
 
